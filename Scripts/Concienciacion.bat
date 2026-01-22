@@ -17,7 +17,13 @@ echo @echo off > "%SCRIPT_PATH%"
 echo title Concienciacion - Bloquea tu equipo >> "%SCRIPT_PATH%"
 echo. >> "%SCRIPT_PATH%"
 echo :LOOP >> "%SCRIPT_PATH%"
-echo msg %%username%% "Concienciacion, bloquea el equipo" >> "%SCRIPT_PATH%"
+echo REM Crear mensaje multilinea >> "%SCRIPT_PATH%"
+echo echo CONCIENCIACION CIBER: ^> temp_msg.txt >> "%SCRIPT_PATH%"
+echo echo Cuando te alejes de tu ordenador o movil, bloquealo. ^>^> temp_msg.txt >> "%SCRIPT_PATH%"
+echo echo Asi evitas accesos indebidos y posibles incidentes de seguridad. ^>^> temp_msg.txt >> "%SCRIPT_PATH%"
+echo echo Esto podia ser un virus ^>^> temp_msg.txt >> "%SCRIPT_PATH%"
+echo msg * ^< temp_msg.txt >> "%SCRIPT_PATH%"
+echo del temp_msg.txt ^> nul 2^>^&1 >> "%SCRIPT_PATH%"
 echo timeout /t 5 /nobreak ^> nul >> "%SCRIPT_PATH%"
 echo goto LOOP >> "%SCRIPT_PATH%"
 
@@ -33,7 +39,7 @@ if exist "%SHORTCUT_PATH%" (
     echo Script creado en Documentos
     echo.
     REM Mostrar mensaje de instalacion correcta que se cierra solo en 3 segundos
-    msg %username% /TIME:3 "Instalacion completada correctamente. El acceso directo 'Concienciacion' esta en tu escritorio."
+    msg %username% /TIME:2 "Concenciado correctamente."
     REM Cerrar automaticamente si todo fue bien
     exit
 ) else (
